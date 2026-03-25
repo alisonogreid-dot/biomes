@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biomes &amp; Geographical Foundations — Vanishing Points</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0D1117;
+  --surface: #161B22;
+  --surface2: #1C2333;
+  --border: rgba(255,255,255,0.06);
+  --text: #E6EDF3;
+  --muted: #8B949E;
+  --accent: #C9553D;
+  --accent-glow: rgba(201,85,61,0.15);
+  --teal: #2A9D8F;
+  --teal-glow: rgba(42,157,143,0.12);
+  --sand: #E9C46A;
+  --sand-glow: rgba(233,196,106,0.1);
+  --navy: #264653;
+  --olive: #6B7D3A;
+  --olive-glow: rgba(107,125,58,0.12);
+  --coral: #E76F51;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === HERO === */
+.hero {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 25% 40%, rgba(42,157,143,0.1) 0%, transparent 55%),
+              radial-gradient(ellipse at 75% 60%, rgba(107,125,58,0.08) 0%, transparent 55%);
+}
+
+.hero::before {
+  content: 'BIOMES';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: clamp(6rem, 20vw, 16rem);
+  font-weight: 900;
+  color: rgba(255,255,255,0.015);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hero-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero h1 em { font-style: italic; color: var(--teal); }
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 640px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-meta {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.hero-meta span {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === LAYOUT === */
+.container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+section { padding: 3.5rem 0; }
+section + section { border-top: 1px solid var(--border); }
+
+/* === TYPOGRAPHY === */
+h2 {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+h2 .num {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--teal);
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+p { margin-bottom: 1rem; color: var(--muted); }
+p strong { color: var(--text); font-weight: 600; }
+
+/* === PROGRESS BAR === */
+.progress-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 2rem;
+}
+
+.progress-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--olive));
+  width: 0%;
+  transition: width 0.5s ease;
+  border-radius: 2px;
+}
+
+.progress-steps {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.progress-dot.done { background: var(--teal); border-color: var(--teal); }
+.progress-dot.active { border-color: var(--sand); box-shadow: 0 0 6px var(--sand-glow); }
+
+/* === CARDS === */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.card-accent {
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+}
+
+.card-teal { border-left-color: var(--teal); }
+.card-sand { border-left-color: var(--sand); }
+.card-olive { border-left-color: var(--olive); }
+
+/* === CALLOUT === */
+.callout {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.2rem 0;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.15rem; }
+.callout p { margin: 0; font-size: 0.92rem; }
+
+/* === EXPANDABLE === */
+.expandable {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+}
+
+.expand-header {
+  padding: 1rem 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.expand-header:hover { background: var(--surface2); }
+
+.expand-header h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.expand-chevron {
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: transform 0.3s;
+}
+
+.expandable.open .expand-chevron { transform: rotate(180deg); }
+
+.expand-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.expandable.open .expand-body { max-height: 2000px; }
+
+.expand-content {
+  padding: 0 1.3rem 1.3rem;
+  border-top: 1px solid var(--border);
+}
+
+/* === TOPIC CARDS === */
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.topic-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 1.8rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.topic-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.topic-card.selected { border-color: var(--teal); box-shadow: 0 0 20px var(--teal-glow); }
+
+.topic-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+}
+
+.badge-coral { background: rgba(42,157,143,0.15); color: var(--teal); }
+.badge-sahel { background: rgba(233,196,106,0.15); color: var(--sand); }
+.badge-covid { background: rgba(201,85,61,0.15); color: var(--accent); }
+
+.topic-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.5rem;
+}
+
+.topic-card p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+.topic-difficulty {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.8rem;
+}
+
+/* === RESEARCH HUB === */
+.research-section { display: none; }
+.research-section.active { display: block; }
+
+.guiding-q {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.3rem;
+  margin: 0.6rem 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.guiding-q.governance {
+  border-left-color: var(--accent);
+  background: linear-gradient(135deg, var(--surface2), rgba(201,85,61,0.05));
+}
+
+.guiding-q .gov-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.data-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.3rem;
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.data-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.data-card p { margin: 0; font-size: 0.88rem; }
+.data-card strong { color: var(--text); }
+
+/* === CHECKPOINT === */
+.checkpoint {
+  background: linear-gradient(135deg, var(--surface), var(--surface2));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.checkpoint h4 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--sand);
+  margin-bottom: 0.5rem;
+}
+
+.checkpoint p { font-size: 0.9rem; margin: 0; }
+
+/* === TASK BOX === */
+.task-box {
+  background: var(--surface);
+  border: 2px solid var(--teal);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+}
+
+.task-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+
+.task-box p { color: var(--text); }
+
+/* === KEY TERMS TABLE === */
+.terms-grid {
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.term-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.term-row:last-child { border-bottom: none; }
+
+.term-label {
+  background: var(--surface2);
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+}
+
+.term-def {
+  padding: 0.8rem 1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+/* === TIMELINE === */
+.timeline {
+  border-left: 2px solid var(--border);
+  margin: 1.5rem 0 1.5rem 1rem;
+  padding-left: 1.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.85rem;
+  top: 0.5rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid var(--bg);
+}
+
+.timeline-item .time {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--sand);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.timeline-item p { margin-top: 0.3rem; font-size: 0.9rem; }
+
+/* === PRESENTATION GUIDE === */
+.pres-checklist {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+.pres-checklist li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.pres-checklist li::before {
+  content: '☐';
+  color: var(--teal);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* === FOOTER === */
+footer {
+  border-top: 3px solid;
+  border-image: linear-gradient(90deg, var(--teal), var(--olive), var(--sand)) 1;
+  padding: 2rem;
+  text-align: center;
+}
+
+footer p {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* === TOP BAR === */
+.top-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--olive), var(--sand));
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 700px) {
+  .term-row { grid-template-columns: 1fr; }
+  .term-label { border-bottom: 1px solid var(--border); }
+  .hero h1 { font-size: 2rem; }
+  .card { padding: 1.2rem 1.4rem; }
+  .hero-meta { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar">
+  <div class="progress-inner">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-steps" id="progressDots"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Vanishing Points · Week 3</div>
+  <h1>Biomes &amp; <em>Geographical Foundations</em></h1>
+  <p class="hero-sub">What are the ways nature organises biological life and habitats — and how are humans changing them?</p>
+  <div class="hero-meta">
+    <span>Self-study week</span>
+    <span>Double 1: Foundations + Choose Topic</span>
+    <span>Double 2: Research + Present</span>
+  </div>
+</div>
+
+<!-- ====================================================================
+     SECTION 1: HOW THIS WEEK WORKS
+     ==================================================================== -->
+<section id="sec-overview" data-step="1">
+  <div class="container">
+    <h2><span class="num">01</span>How This Week Works</h2>
+
+    <p>Mrs. Øgreid is away this week. <strong>You are in charge of your own learning.</strong> This website is your guide — it tells you everything you need to know and do. Your cover teacher is here to help, but the work is yours.</p>
+
+    <div class="callout">
+      <span class="callout-icon">🎯</span>
+      <div>
+        <p><strong>Your goal this week:</strong> Research one of three environmental topics using geographical data, and present your findings to the class on Friday.</p>
+      </div>
+    </div>
+
+    <h3>The Schedule</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="time">Double 1 · Thursday</span>
+        <p><strong>Learn the foundations</strong> — what biomes and ecosystems are, how data tracks environmental change, and what the human factor looks like. Then <strong>choose your research topic</strong> and begin your investigation.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="time">Double 2 · Friday</span>
+        <p><strong>Continue your research.</strong> Use the guiding questions and data prompts for your topic. Build your group presentation. <strong>Present to each other</strong> in the last 30 minutes.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-icon">👥</span>
+      <div>
+        <p><strong>Groups:</strong> Work with 1–3 other students. Choose your group, then choose your topic together.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-icon">💡</span>
+      <div>
+        <p><strong>Connection to the unit:</strong> Last week you learned <em>why</em> shared resources get destroyed (the tragedy of the commons). This week you learn <em>what</em> is being destroyed — and how geographical data tells that story. The data you gather here will feed into Weeks 4–6.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 2: KEY TERMS
+     ==================================================================== -->
+<section id="sec-foundations" data-step="2">
+  <div class="container">
+    <h2><span class="num">02</span>Foundations: Key Terms</h2>
+    <p>Before you start researching, make sure you understand these terms. Click each one to expand the definition.</p>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>🌍 Biome</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>A <strong>large ecological area</strong> defined by its climate, geography (elevation, latitude, proximity to water), vegetation and soil type, and the animal and plant life adapted to the area.</p>
+        <p>Examples: tropical rainforest, desert, tundra, savanna, temperate forest, marine.</p>
+        <p style="color:var(--teal); font-size:0.85rem;"><em>Think of biomes as the "big categories" of places on Earth — each with its own rules for what can live there.</em></p>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>🔬 Ecosystem</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>A <strong>smaller designation</strong> showing the interaction between living and non-living components in a given area. Many ecosystems make up a biome.</p>
+        <p>A coral reef is an ecosystem within the marine biome. A pond is an ecosystem within a temperate forest biome.</p>
+        <p style="color:var(--teal); font-size:0.85rem;"><em>If biomes are countries, ecosystems are neighbourhoods — smaller, specific, interconnected.</em></p>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>📊 Factors Shaping Biomes</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>Several geographical factors determine what kind of biome exists in a place:</p>
+        <div class="terms-grid">
+          <div class="term-row"><div class="term-label">Latitude</div><div class="term-def">How far from the equator — affects humidity, solar energy, temperature</div></div>
+          <div class="term-row"><div class="term-label">Altitude</div><div class="term-def">Higher means cooler and drier</div></div>
+          <div class="term-row"><div class="term-label">Precipitation</div><div class="term-def">How much rain — the difference between rainforests and deserts</div></div>
+          <div class="term-row"><div class="term-label">Soil</div><div class="term-def">How fertile or rocky the soil is — determines what can grow</div></div>
+          <div class="term-row"><div class="term-label">Ocean currents</div><div class="term-def">How currents move water — affects coastal climates and marine life</div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>📡 Types of Data That Track Environmental Change</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <div class="data-card"><span class="data-icon">🛰️</span><div><p><strong>Satellite imagery</strong> — Shows changes in land and water over time. Examples: deforestation, desertification, the Aral Sea shrinking.</p></div></div>
+        <div class="data-card"><span class="data-icon">🌡️</span><div><p><strong>Temperature &amp; rainfall data</strong> — Shows trends in climate over decades.</p></div></div>
+        <div class="data-card"><span class="data-icon">🧪</span><div><p><strong>Soil sampling</strong> — Uncovers fertility: presence or absence of minerals, moisture levels.</p></div></div>
+        <div class="data-card"><span class="data-icon">🐠</span><div><p><strong>Biodiversity indices</strong> — Track the presence or absence of key species in an ecosystem.</p></div></div>
+        <div class="data-card"><span class="data-icon">🌲</span><div><p><strong>Carbon storage data</strong> — Describes the health of forests and wetlands by measuring how much carbon they absorb.</p></div></div>
+        <p style="margin-top:1rem; color:var(--sand); font-size:0.88rem;"><strong>Key idea:</strong> Data doesn't just describe the environment — it tells a <em>story</em> about change. The data types you choose shape the story you tell. Remember this for your presentation.</p>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>🔄 Natural Change vs Human Impact</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <div class="card card-teal" style="margin-bottom:0.8rem;">
+          <h4 style="color:var(--teal); margin-bottom:0.5rem; font-size:0.9rem;">Natural Responses</h4>
+          <p style="font-size:0.88rem;">Habitats can recover after a disturbance. Species shift habitat over time. Systems can self-regulate — <strong>unless they are pushed too far.</strong></p>
+        </div>
+        <div class="card card-accent">
+          <h4 style="color:var(--accent); margin-bottom:0.5rem; font-size:0.9rem;">Human Factor</h4>
+          <p style="font-size:0.88rem;">Humans impact their surroundings via <strong>deforestation, agriculture, urbanisation, industry, and climate change.</strong> These are not always visible immediately — data reveals the patterns.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="checkpoint" onclick="markDone(2)">
+      <h4>✓ Checkpoint: Foundations</h4>
+      <p>Have you read through all the key terms above? Click here when you're ready to move on to choosing your topic.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 3: CHOOSE YOUR TOPIC
+     ==================================================================== -->
+<section id="sec-topics" data-step="3">
+  <div class="container">
+    <h2><span class="num">03</span>Choose Your Research Topic</h2>
+    <p>You and your group will research <strong>one</strong> of the three topics below. Read the descriptions, then click to select your topic. Your guiding questions and data prompts will appear below.</p>
+
+    <div class="callout">
+      <span class="callout-icon">📋</span>
+      <div>
+        <p><strong>Overall prompt for all topics:</strong> What does geography tell us about this topic, and in what ways might humans be changing a natural habitat?</p>
+      </div>
+    </div>
+
+    <div class="topic-grid">
+      <!-- CORAL REEFS -->
+      <div class="topic-card" onclick="selectTopic('coral')" id="topic-coral">
+        <span class="topic-badge badge-coral">Marine Biome</span>
+        <h3>Coral Reefs &amp; Geography</h3>
+        <p>Why do coral reefs cluster near the equator? Why do they form near some coastlines but not all? What role do human settlements play?</p>
+        <p>You'll work with <strong>ocean temperature maps, coastal geography data, and satellite imagery</strong> of human infrastructure overlapping with reef zones.</p>
+        <div class="topic-difficulty">Most scaffolded · Concrete data sources · Good for groups who want clear structure</div>
+      </div>
+
+      <!-- DESERTIFICATION -->
+      <div class="topic-card" onclick="selectTopic('sahel')" id="topic-sahel">
+        <span class="topic-badge badge-sahel">Transition Zone</span>
+        <h3>Desertification in the Sahel</h3>
+        <p>How do we understand the Sahel as a "transition zone"? How has this region changed over time? What can the soil tell us?</p>
+        <p>You'll work with <strong>vegetation health indices (NDVI), rainfall data, soil degradation maps, and land use maps</strong> showing urbanisation and farming.</p>
+        <div class="topic-difficulty">Moderate complexity · Requires interpreting change over time · Good for analytical thinkers</div>
+      </div>
+
+      <!-- COVID -->
+      <div class="topic-card" onclick="selectTopic('covid')" id="topic-covid">
+        <span class="topic-badge badge-covid">Human Impact</span>
+        <h3>COVID-19 &amp; Ecosystems</h3>
+        <p>How did COVID lockdowns impact natural ecosystems? What arguments can we make about human activity — and how strongly can we assign causality?</p>
+        <p>You'll work with <strong>satellite pollution maps, air quality heatmaps, waterway clarity photos, and wildlife sighting data.</strong></p>
+        <div class="topic-difficulty">Most challenging · Strong counterarguments required · Good for critical thinkers</div>
+      </div>
+    </div>
+
+    <!-- RESEARCH HUBS (one per topic, shown when selected) -->
+
+    <!-- CORAL REEFS RESEARCH -->
+    <div class="research-section" id="research-coral">
+      <h2 style="color:var(--teal);"><span class="num">YOUR TOPIC</span>Coral Reefs &amp; Geography</h2>
+
+      <h3>Guiding Questions</h3>
+      <div class="guiding-q">1. Why do coral reefs cluster near the equator?</div>
+      <div class="guiding-q">2. Why do reefs form near some coastlines but not all coastlines?</div>
+      <div class="guiding-q">3. What role do human settlements have in reef health?</div>
+      <div class="guiding-q governance">
+        <span class="gov-label">Governance lens</span>
+        Who governs the ocean spaces where reefs exist? What international agreements or national laws protect them — or don't?
+      </div>
+
+      <h3>Data Sources to Explore</h3>
+      <div class="data-card"><span class="data-icon">🌊</span><div><p><strong>Mapping ocean temperatures and currents</strong> — What temperature ranges do corals need? How do currents distribute warm water? Search for: <em>"NOAA coral reef watch"</em> or <em>"sea surface temperature maps"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🏔️</span><div><p><strong>Coastal geography</strong> — Shelf slope, wave action, salinity. Reefs need shallow, clear, warm water. Search for: <em>"continental shelf map coral reefs"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🛰️</span><div><p><strong>Human infrastructure overlap with reef zones</strong> — Satellite imagery showing where human settlements, ports, and tourism infrastructure sit near reefs. Search for: <em>"Allen Coral Atlas"</em> (interactive map)</p></div></div>
+      <div class="data-card"><span class="data-icon">📉</span><div><p><strong>Bleaching data</strong> — Trends in coral bleaching events over time. Search for: <em>"GCRMN Status of Coral Reefs of the World"</em></p></div></div>
+
+      <div class="callout">
+        <span class="callout-icon">🔎</span>
+        <div><p><strong>Remember:</strong> You're not just finding data — you're telling a <em>story</em> with it. Which data types best show how humans are changing coral reef habitats? Choose 2–3 types of data that support your narrative.</p></div>
+      </div>
+
+      <h3>Counterarguments to Consider</h3>
+      <div class="card card-accent">
+        <p style="font-size:0.9rem;">Some reef damage is natural (cyclones, disease, temperature fluctuations). How do you separate natural change from human-caused change? Is tourism always bad, or does it also fund conservation? <strong>Your presentation must acknowledge at least one counterargument.</strong></p>
+      </div>
+    </div>
+
+    <!-- SAHEL RESEARCH -->
+    <div class="research-section" id="research-sahel">
+      <h2 style="color:var(--sand);"><span class="num">YOUR TOPIC</span>Desertification in the Sahel</h2>
+
+      <h3>Guiding Questions</h3>
+      <div class="guiding-q">1. How do we understand the Sahel's designation as a "transition zone"?</div>
+      <div class="guiding-q">2. How has this region changed over time — which conditions have spread, and which are becoming more rare?</div>
+      <div class="guiding-q">3. What can the soil tell us?</div>
+      <div class="guiding-q governance">
+        <span class="gov-label">Governance lens</span>
+        How do national governments and international bodies (e.g. African Union, UN) coordinate responses? What happens when states lack capacity?
+      </div>
+
+      <h3>Data Sources to Explore</h3>
+      <div class="data-card"><span class="data-icon">🌿</span><div><p><strong>NDVI (Normalized Difference Vegetation Index)</strong> — Vegetation health over decades. Is the Sahel getting greener or browner? Search for: <em>"NDVI Sahel time series"</em> or <em>"NASA Sahel greening"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🌧️</span><div><p><strong>Rainfall data and climate zone maps</strong> — How has precipitation changed? Search for: <em>"Sahel rainfall trends climate"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🏜️</span><div><p><strong>Soil degradation maps</strong> — Satellite imagery of erosion, mineral depletion. Search for: <em>"soil degradation map Africa"</em> or <em>"desertification satellite imagery Sahel"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🏘️</span><div><p><strong>Land use maps</strong> — Urbanisation, farming expansion, population pressure. Search for: <em>"land use change Sahel"</em></p></div></div>
+
+      <div class="callout">
+        <span class="callout-icon">🔎</span>
+        <div><p><strong>Interesting complication:</strong> Some research suggests parts of the Sahel are actually <em>getting greener</em> — the so-called "Sahel greening." Does this contradict the desertification narrative? Your presentation should address this.</p></div>
+      </div>
+
+      <h3>Counterarguments to Consider</h3>
+      <div class="card" style="border-left: 3px solid var(--sand);">
+        <p style="font-size:0.9rem;">Is desertification entirely caused by humans, or is it part of longer-term natural climate cycles? Does the "greening" data change the story? What role do local land management practices play vs. global climate change? <strong>Your presentation must acknowledge at least one counterargument.</strong></p>
+      </div>
+    </div>
+
+    <!-- COVID RESEARCH -->
+    <div class="research-section" id="research-covid">
+      <h2 style="color:var(--accent);"><span class="num">YOUR TOPIC</span>COVID-19 &amp; Ecosystems</h2>
+
+      <h3>Guiding Questions</h3>
+      <div class="guiding-q">1. How did COVID lockdowns impact the extent to which natural ecosystems thrived — short term and potentially long term?</div>
+      <div class="guiding-q">2. What arguments can we make about human activity based on this data, and how strongly can we assign causality?</div>
+      <div class="guiding-q" style="border-left-color: var(--sand);"><strong>⚠️ HINT:</strong> There are strong counterarguments here. Be sure you note them.</div>
+      <div class="guiding-q governance">
+        <span class="gov-label">Governance lens</span>
+        Which governments mandated lockdowns vs. which didn't? How did governance style affect the environmental "pause"?
+      </div>
+
+      <h3>Data Sources to Explore</h3>
+      <div class="data-card"><span class="data-icon">🏭</span><div><p><strong>Satellite maps of air pollution</strong> — NO₂ levels over India, China, Europe during lockdowns. Search for: <em>"NASA NO2 lockdown satellite"</em> or <em>"ESA nitrogen dioxide COVID"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">💧</span><div><p><strong>Waterway clarity</strong> — Photos and data from Venice canals, Mumbai coast, etc. Search for: <em>"water quality COVID lockdown before after"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🦌</span><div><p><strong>Wildlife sightings in urban/suburban spaces</strong> — Animals in cities during lockdowns. Search for: <em>"wildlife urban lockdown COVID"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🌫️</span><div><p><strong>Air quality heatmaps</strong> — AQI data before, during, and after lockdowns. Search for: <em>"air quality index COVID lockdown map"</em></p></div></div>
+      <div class="data-card"><span class="data-icon">🚰</span><div><p><strong>Water purity and waste management data</strong> — How did reduced human activity affect water systems? Search for: <em>"water pollution COVID recovery"</em></p></div></div>
+
+      <div class="callout">
+        <span class="callout-icon">⚠️</span>
+        <div><p><strong>Critical thinking warning:</strong> Many of the dramatic "nature is healing" stories from 2020 were exaggerated or misleading (e.g. the "dolphins in Venice" were fake). Part of your job is to separate <strong>real data</strong> from <strong>viral misinformation</strong>. This is harder than it sounds.</p></div>
+      </div>
+
+      <h3>Counterarguments to Consider</h3>
+      <div class="card card-accent">
+        <p style="font-size:0.9rem;">Were the environmental improvements during COVID temporary or lasting? Did they "bounce back" immediately after lockdowns ended? Can we really assign causality — or were other factors at play? Is it ethical to argue for lockdowns based on environmental benefit, given the human cost? <strong>Your presentation must acknowledge at least one counterargument — ideally more, given the complexity of this topic.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 4: RESEARCH GUIDE
+     ==================================================================== -->
+<section id="sec-research" data-step="4">
+  <div class="container">
+    <h2><span class="num">04</span>Research Guide: Using Data to Tell a Story</h2>
+
+    <p>Your presentation isn't just a list of facts. It's a <strong>narrative</strong> — a story told through geographical data. Here's how to build it.</p>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>Step 1: Understand the Geography</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>Start with the <strong>physical geography</strong> of your topic. Where is this happening? Why <em>there</em> and not somewhere else? What geographical factors (latitude, altitude, ocean currents, soil, rainfall) create the conditions for your topic?</p>
+        <p style="color:var(--teal); font-size:0.85rem;"><em>This is the "setting" of your story.</em></p>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>Step 2: Find the Change</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>Look for <strong>data that shows change over time.</strong> Satellite images from different decades. Temperature trends. Biodiversity counts. Land use maps.</p>
+        <p>The most powerful data compares <strong>before and after</strong> — or shows a <strong>trend line</strong> that reveals a pattern.</p>
+        <p style="color:var(--teal); font-size:0.85rem;"><em>This is the "plot" — what's happening and how fast.</em></p>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>Step 3: Identify the Human Factor</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>Where does human activity intersect with the natural change? Is human activity <strong>causing</strong> the change, <strong>accelerating</strong> it, or <strong>responding</strong> to it?</p>
+        <p>Be careful here: <strong>correlation is not causation.</strong> Just because two things happen at the same time doesn't mean one caused the other. Your presentation should show you understand this.</p>
+        <p style="color:var(--teal); font-size:0.85rem;"><em>This is the "conflict" — the tension between natural systems and human decisions.</em></p>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>Step 4: Add the Governance Lens</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>Who makes the decisions about this environment? What governance structures exist — or don't? Are there international agreements, national laws, or local regulations? <strong>Are they enforced?</strong></p>
+        <p>Remember Week 2: the Montreal Protocol worked because it had enforcement. The Paris Agreement hasn't, because it doesn't. <strong>Apply the same thinking to your topic.</strong></p>
+        <p style="color:var(--accent); font-size:0.85rem;"><em>This connects your research to the bigger unit question about how governance shapes environmental outcomes.</em></p>
+      </div></div>
+    </div>
+
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>Step 5: Acknowledge Counterarguments</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <p>Strong research doesn't just prove a point — it acknowledges <strong>other perspectives.</strong> What would someone who disagrees with your narrative say? Is there data that complicates your argument?</p>
+        <p>You'll need this skill for your summative. Practice it now.</p>
+        <p style="color:var(--sand); font-size:0.85rem;"><em>This is intellectual honesty. It makes your argument stronger, not weaker.</em></p>
+      </div></div>
+    </div>
+
+    <div class="checkpoint" onclick="markDone(4)">
+      <h4>✓ Checkpoint: End of Thursday</h4>
+      <p>By the end of Double 1, you should have: understood the key terms, chosen your topic, answered at least 2 of your guiding questions, and found 2–3 data sources. Click here when you're on track.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 5: PRESENTATION GUIDE
+     ==================================================================== -->
+<section id="sec-presentation" data-step="5">
+  <div class="container">
+    <h2><span class="num">05</span>Your Presentation</h2>
+
+    <p>On Friday, you'll present your findings to the class. Your presentation should be <strong>5–8 minutes</strong> and respond to the overall prompt:</p>
+
+    <div class="task-box">
+      <div class="task-label">Presentation Prompt</div>
+      <p><strong>What does geography tell us about your topic, and in what ways might humans be changing a natural habitat?</strong></p>
+      <p style="color:var(--muted); font-size:0.88rem; margin-top:0.8rem;">Remember: critical thinking skills will be assessed in the summative, so you need to consider "other perspectives" — which often show up as counterarguments.</p>
+    </div>
+
+    <h3>What Your Presentation Should Include</h3>
+    <ul class="pres-checklist">
+      <li><strong>Geographic context</strong> — Where is this happening? Why here?</li>
+      <li><strong>At least 2 types of data</strong> that show change over time</li>
+      <li><strong>The human factor</strong> — How are humans involved? What's the evidence?</li>
+      <li><strong>The governance question</strong> — Who governs this? What's working or failing?</li>
+      <li><strong>At least 1 counterargument</strong> — What complicates your story?</li>
+      <li><strong>A narrative</strong> — Not just facts, but a story. What's the arc?</li>
+    </ul>
+
+    <div class="callout">
+      <span class="callout-icon">🎤</span>
+      <div>
+        <p><strong>Format:</strong> Slides, poster, or spoken presentation — your choice. Every group member should contribute to the presentation and speak during it.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-icon">⏰</span>
+      <div>
+        <p><strong>Friday timeline:</strong> First 60–70 minutes = finish research and build presentation. Last 30–40 minutes = presentations. Each group gets 5–8 minutes plus 2–3 minutes for questions.</p>
+      </div>
+    </div>
+
+    <h3>How to Structure Your Slides</h3>
+    <div class="expandable" onclick="toggleExpand(this)">
+      <div class="expand-header">
+        <h4>Suggested Slide Structure (6–8 slides)</h4>
+        <span class="expand-chevron">▾</span>
+      </div>
+      <div class="expand-body"><div class="expand-content">
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="time">Slide 1</span>
+            <p><strong>Title + the question you're answering.</strong> Make it clear and specific.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="time">Slide 2</span>
+            <p><strong>Geographic context.</strong> Where is this? Map or image. Why does geography matter here?</p>
+          </div>
+          <div class="timeline-item">
+            <span class="time">Slides 3–4</span>
+            <p><strong>Your data.</strong> Show 2–3 types of data. Include visuals — satellite images, charts, maps. Explain what the data shows.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="time">Slide 5</span>
+            <p><strong>The human factor.</strong> How are humans causing or accelerating this change? What's the evidence?</p>
+          </div>
+          <div class="timeline-item">
+            <span class="time">Slide 6</span>
+            <p><strong>Governance.</strong> Who's responsible? What rules exist? Are they working?</p>
+          </div>
+          <div class="timeline-item">
+            <span class="time">Slide 7</span>
+            <p><strong>Counterargument + conclusion.</strong> What complicates this story? What's your takeaway?</p>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="checkpoint" onclick="markDone(5)">
+      <h4>✓ Checkpoint: Ready to Present</h4>
+      <p>Presentation built? Everyone in the group knows what they're saying? Click here — you're done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 6: LOOKING AHEAD
+     ==================================================================== -->
+<section id="sec-ahead" data-step="6">
+  <div class="container">
+    <h2><span class="num">06</span>Looking Ahead</h2>
+
+    <div class="card card-teal">
+      <h3 style="margin-top:0;">Next Week: Equity</h3>
+      <p>When Mrs. Øgreid is back, you'll revisit your research and add an <strong>equity lens</strong>: Who is most affected by the environmental change you studied? Why are some communities hit harder than others?</p>
+      <p>The research you do this week is the foundation. The stronger it is, the easier next week will be.</p>
+    </div>
+
+    <div class="card card-accent" style="margin-top:1rem;">
+      <p style="font-size:0.88rem; color:var(--sand);">Notice: the data you chose, the story you built, the counterarguments you included — these are all <strong>rhetorical choices.</strong> You decided what to include and what to leave out. That's not a flaw. It's how all environmental communication works. Keep this in mind.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Vanishing Points · MYP5 I&S · Mrs. Øgreid · Week 3: Biomes & Geographical Foundations</p>
+</footer>
+
+<script>
+// === EXPANDABLE SECTIONS ===
+function toggleExpand(el) {
+  el.classList.toggle('open');
+}
+
+// === TOPIC SELECTION ===
+let selectedTopic = null;
+
+function selectTopic(topic) {
+  // Deselect all
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.research-section').forEach(s => s.classList.remove('active'));
+  
+  // Select new
+  document.getElementById('topic-' + topic).classList.add('selected');
+  document.getElementById('research-' + topic).classList.add('active');
+  selectedTopic = topic;
+  
+  // Scroll to research section
+  setTimeout(() => {
+    document.getElementById('research-' + topic).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+  
+  markDone(3);
+}
+
+// === PROGRESS TRACKING ===
+const totalSteps = 6;
+const doneSteps = new Set();
+
+// Create dots
+const dotsContainer = document.getElementById('progressDots');
+for (let i = 1; i <= totalSteps; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'progress-dot';
+  dot.dataset.step = i;
+  dotsContainer.appendChild(dot);
+}
+
+function markDone(step) {
+  doneSteps.add(step);
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = (doneSteps.size / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  
+  document.querySelectorAll('.progress-dot').forEach(dot => {
+    const s = parseInt(dot.dataset.step);
+    dot.classList.toggle('done', doneSteps.has(s));
+  });
+}
+
+// Auto-mark section 1 as done on load
+setTimeout(() => markDone(1), 1500);
+
+// Mark sections as visited via intersection observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const step = parseInt(entry.target.dataset.step);
+      if (step) {
+        // Update active dot
+        document.querySelectorAll('.progress-dot').forEach(d => d.classList.remove('active'));
+        const activeDot = document.querySelector(`.progress-dot[data-step="${step}"]`);
+        if (activeDot) activeDot.classList.add('active');
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('section[data-step]').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
